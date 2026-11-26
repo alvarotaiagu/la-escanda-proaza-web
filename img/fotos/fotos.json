@@ -1,0 +1,502 @@
+[
+ {
+  "nombre": "valle",
+  "ancho": 1920,
+  "alto": 1048,
+  "anchos": [
+   640,
+   960,
+   1280,
+   1600,
+   1920
+  ],
+  "fuente": "img_backgrounds_laescanda01.jpg",
+  "nitidez": 0.702
+ },
+ {
+  "nombre": "casa-villanueva",
+  "ancho": 1600,
+  "alto": 873,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fuente": "img_backgrounds_trasgu03.jpg",
+  "nitidez": 0.749
+ },
+ {
+  "nombre": "casa-villanueva-patio",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_villanueva.jpg",
+  "nitidez": 0.705
+ },
+ {
+  "nombre": "casa-proaza",
+  "ancho": 1600,
+  "alto": 873,
+  "anchos": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "fuente": "img_backgrounds_laescanda03.jpg",
+  "nitidez": 0.716
+ },
+ {
+  "nombre": "casa-proaza-jardin",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_proaza.jpg",
+  "nitidez": 0.756
+ },
+ {
+  "nombre": "nuberu",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_nuberu04.jpg",
+  "nitidez": 0.848
+ },
+ {
+  "nombre": "trasgu",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_trasgu02.jpg",
+  "nitidez": 0.84
+ },
+ {
+  "nombre": "cuelebre",
+  "ancho": 1100,
+  "alto": 600,
+  "anchos": [
+   480,
+   800,
+   1100
+  ],
+  "fuente": "img_backgrounds_cuelebre01.jpg",
+  "nitidez": 0.6
+ },
+ {
+  "nombre": "xana",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_xana01.jpg",
+  "nitidez": 0.697
+ },
+ {
+  "nombre": "mesoria",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_mesoria03.jpg",
+  "nitidez": 0.772
+ },
+ {
+  "nombre": "pison",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_pison02.jpg",
+  "nitidez": 0.704
+ },
+ {
+  "nombre": "espigas",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_xana03.jpg",
+  "nitidez": 0.741
+ },
+ {
+  "nombre": "ventana",
+  "ancho": 1200,
+  "alto": 655,
+  "anchos": [
+   480,
+   800,
+   1200
+  ],
+  "fuente": "img_backgrounds_contacto.jpg",
+  "nitidez": 0.721
+ },
+ {
+  "nombre": "g-nuberu-dormitorio",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_nuberu_dormitorio.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-nuberu-dormitorio2",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_nuberu_dormitorio2.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-nuberu-salon",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_nuberu_salon.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-nuberu-cocina",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_nuberu_cocina.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-nuberu-bano",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_nuberu_bano.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-nuberu-exterior",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_nuberu_exterior.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-trasgu-dormitorio",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_trasgu_dormitorio.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-trasgu-dormitorio2",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_trasgu_dormitorio2.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-trasgu-salon",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_trasgu_salon.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-trasgu-cocina",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_trasgu_cocina.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-trasgu-bano",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_trasgu_bano.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-trasgu-exterior",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_trasgu_exterior.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-cuelebre-dormitorio",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_cuelebre_dormitorio.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-cuelebre-dormitorio2",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_cuelebre_dormitorio2.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-cuelebre-salon",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_cuelebre_salon.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-cuelebre-cocina",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_cuelebre_cocina.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-cuelebre-bano",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_cuelebre_bano.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-cuelebre-exterior",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_cuelebre_exterior.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-xana-dormitorio",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_xana_dormitorio.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-xana-dormitorio-doble",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_xana_dormitorio_doble.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-xana-salon",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_xana_salon.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-xana-cocina",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_xana_cocina.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-xana-bano",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_xana_bano.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-xana-exterior",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_xana_exterior.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-mesoria-dormitorio",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_mesoria_llit.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-mesoria-comedor",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_mesoria_comedor.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-mesoria-jardin",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_mesoria_patio.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-mesoria-bano",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_mesoria_bano.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-pison-dormitorio",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_pison_dormitorio.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-pison-dormitorio-doble",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_pison_dormitorio_doble.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-pison-salon",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_pison_salon.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-pison-cocina",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_pison_cocina.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-pison-jardin",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_pison_jardin.jpg",
+  "nitidez": null
+ },
+ {
+  "nombre": "g-pison-bano",
+  "ancho": 513,
+  "alto": 264,
+  "anchos": [
+   513
+  ],
+  "fuente": "img_apartamentos_pison_bano.jpg",
+  "nitidez": null
+ }
+]

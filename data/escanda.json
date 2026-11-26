@@ -1,0 +1,99 @@
+{
+ "nota": "Una sola fuente de datos del negocio, sacada de ref/DATOS-ESCANDA.md (su web laescanda.com, leída entera el 2026-11-26). Lo que no está en DATOS no está aquí: va a PENDIENTES.md o se rotula «por confirmar».",
+ "nombre": "Apartamentos Rurales La Escanda",
+ "corto": "La Escanda",
+ "web": "https://www.laescanda.com",
+ "titular": { "nombre": "María Begoña Suárez González", "nif": "52610812Z", "domicilio": "C/ El Puente, s/n · 33114 Proaza (Asturias)" },
+ "contacto": {
+  "telefono": { "texto": "667 029 814", "tel": "+34667029814" },
+  "whatsapp": "34667029814",
+  "correo": "info@laescanda.com",
+  "facebook": "https://www.facebook.com/ApartamentosLaEscanda",
+  "youtube": "https://www.youtube.com/LaEscanda",
+  "video": { "id": "6yyzS7L2-M4", "titulo": "El lugar al que decidirás volver" },
+  "reservas": "Todas las reservas se hacen a través de contacto telefónico. No son válidos otros métodos."
+ },
+ "frases": {
+  "valle": "En el corazón de Asturias, la Cordillera Cantábrica se abre para dar paso al valle del Trubia donde se enmarcan los concejos de Santo Adriano, Proaza, Quirós y Teverga.",
+  "puertas": "Nosotros solo nos hemos ocupado de puertas adentro, ya que la naturaleza, a lo largo de los tiempos, ha hecho un gran trabajo encargándose de modelar un entorno natural.",
+  "etnografia": "Hemos tratado de acercarles a conocer parte de la etnografía de la zona en dos importantes aspectos muy característicos de nuestra región: el pan de escanda y la mitología asturiana.",
+  "villanueva": "Según la leyenda, hubo un tiempo bastante lejano, en el que los habitantes del concejo no solo eran humanos, convivían con ellos fabulosos seres que hacían de las suyas y eran temidos por la población.",
+  "villanueva2": "En el interior de cada uno de ellos podrás ver cómo sus diferentes matices te transportan a historias de duendes, sirenas y niños traviesos.",
+  "proaza": "En pleno bosque asturiano donde robles y castaños conviven con los manzanos, que dan el fruto a la excepcional sidra de la zona, y dan cobijo a una de las pequeñas colonias del protegido oso pardo, se encuentra Proaza, enclave estratégico de la época medieval entre Asturias y Castilla.",
+  "escanda": "Proaza es uno de los pocos concejos asturianos que siguen sembrando escanda.",
+  "lema": "El lugar al que decidirás volver"
+ },
+ "casas": {
+  "villanueva": {
+   "nombre": "Villanueva", "concejo": "Santo Adriano", "calle": "C/ Plaza de Ángel Fernández", "cp": "33115", "pueblo": "Villanueva", "registro": "AT AS 384",
+   "tema": "La mitología asturiana", "mapa": "Plaza de Ángel Fernández, 33115 Villanueva, Santo Adriano, Asturias"
+  },
+  "proaza": {
+   "nombre": "Proaza", "concejo": "Proaza", "calle": "C/ El Puente, s/n", "cp": "33114", "pueblo": "Proaza", "registro": "AT AS 146",
+   "tema": "El pan de escanda", "mapa": "Calle El Puente, 33114 Proaza, Asturias"
+  }
+ },
+ "apartamentos": [
+  { "id": "nuberu", "nombre": "Nuberu", "casa": "villanueva", "personas": 2, "personasMax": 2, "dormitorios": 1, "banos": 1, "baja": 80, "alta": 90, "mascotas": false, "idSuWeb": 3,
+    "frase": "El señor de las nubes y del viento que alimenta a las cosechas",
+    "estancias": ["Cocina totalmente equipada", "Dormitorio de matrimonio", "Baño con ducha de hidromasaje"],
+    "fuera": "Terraza",
+    "destacados": [ { "icono": "accesible", "nombre": "Adaptado", "detalle": "a personas con discapacidad" }, { "icono": "ducha", "nombre": "Hidromasaje", "detalle": "ducha en el baño" }, { "icono": "terraza", "nombre": "Terraza", "detalle": "de la casa de Villanueva" } ],
+    "telefono": true },
+  { "id": "trasgu", "nombre": "Trasgu", "casa": "villanueva", "personas": 2, "personasMax": 2, "dormitorios": 1, "banos": 1, "baja": 80, "alta": 90, "mascotas": false, "idSuWeb": null,
+    "frase": "El duende travieso y juguetón que alegra con su magia a los más pequeños",
+    "estancias": ["Cocina totalmente equipada", "Dormitorio de matrimonio", "Baño con ducha de hidromasaje"],
+    "fuera": "Terraza",
+    "destacados": [ { "icono": "ducha", "nombre": "Hidromasaje", "detalle": "ducha en el baño" }, { "icono": "terraza", "nombre": "Terraza", "detalle": "de la casa de Villanueva" } ],
+    "telefono": true },
+  { "id": "cuelebre", "nombre": "Cuélebre", "casa": "villanueva", "personas": 2, "personasMax": 2, "dormitorios": 1, "banos": 1, "baja": 80, "alta": 90, "mascotas": false, "idSuWeb": 5,
+    "frase": "El dragón alado que esconde maravillosos tesoros",
+    "estancias": ["Cocina totalmente equipada", "Dormitorio doble", "Baño con ducha de hidromasaje"],
+    "fuera": "Terraza",
+    "destacados": [ { "icono": "ducha", "nombre": "Hidromasaje", "detalle": "ducha en el baño" }, { "icono": "camas", "nombre": "Dos camas", "detalle": "dormitorio doble" }, { "icono": "terraza", "nombre": "Terraza", "detalle": "de la casa de Villanueva" } ],
+    "telefono": true },
+  { "id": "xana", "nombre": "Xana", "casa": "villanueva", "personas": 4, "personasMax": 4, "dormitorios": 2, "banos": 2, "baja": 120, "alta": 135, "mascotas": false, "idSuWeb": 6,
+    "frase": "El hada de los bosques y los ríos que riega nuestra tierra",
+    "estancias": ["Cocina totalmente equipada", "Dormitorio de matrimonio con baño propio (ducha de hidromasaje)", "Dormitorio doble", "Otro baño con ducha de hidromasaje"],
+    "fuera": "Terraza",
+    "destacados": [ { "icono": "bano", "nombre": "Baño propio", "detalle": "en el dormitorio de matrimonio" }, { "icono": "ducha", "nombre": "Dos baños", "detalle": "los dos con ducha de hidromasaje" }, { "icono": "terraza", "nombre": "Terraza", "detalle": "de la casa de Villanueva" } ],
+    "telefono": true },
+  { "id": "mesoria", "nombre": "Mesoria", "casa": "proaza", "personas": 2, "personasMax": 4, "dormitorios": 1, "banos": 1, "baja": 80, "alta": 90, "mascotas": true, "idSuWeb": null,
+    "frase": "",
+    "estancias": ["Cocina-comedor totalmente equipados", "Dormitorio de matrimonio con mirador", "Sofá cama", "Baño con ducha de hidromasaje"],
+    "fuera": "Jardín común",
+    "destacados": [ { "icono": "mirador", "nombre": "Mirador", "detalle": "en el dormitorio de matrimonio" }, { "icono": "sofa", "nombre": "Sofá cama", "detalle": "para llegar a cuatro" }, { "icono": "jardin", "nombre": "Jardín común", "detalle": "de la casa de Proaza" }, { "icono": "mascota", "nombre": "Mascotas", "detalle": "admitidas, 5 € de suplemento" } ],
+    "telefono": true },
+  { "id": "pison", "nombre": "Pisón", "casa": "proaza", "personas": 4, "personasMax": 4, "dormitorios": 2, "banos": 1, "baja": 110, "alta": 125, "mascotas": true, "idSuWeb": null,
+    "frase": "",
+    "estancias": ["Cocina totalmente equipada", "Salón con sofá cama", "Dormitorio de matrimonio con mirador", "Dormitorio doble con balcón", "Baño con bañera de hidromasaje"],
+    "fuera": "Jardín común",
+    "destacados": [ { "icono": "banera", "nombre": "Bañera", "detalle": "de hidromasaje" }, { "icono": "mirador", "nombre": "Mirador y balcón", "detalle": "uno en cada dormitorio" }, { "icono": "jardin", "nombre": "Jardín común", "detalle": "de la casa de Proaza" }, { "icono": "mascota", "nombre": "Mascotas", "detalle": "admitidas, 5 € de suplemento" } ],
+    "telefono": false }
+ ],
+ "todos": ["Calefacción", "Caja de seguridad", "Wifi gratis"],
+ "pisonSignificado": {
+  "texto": "El pisón es el molino que despega el grano de escanda de su cáscara: la escanda la lleva pegada y no la suelta sola.",
+  "fuente": "Universidad de Oviedo, Cultura, Ciencia y Tecnología (CCACT)",
+  "url": "https://reunido.uniovi.es/index.php/CCACT/article/download/10727/10230/19051",
+  "cita": "Las cubiertas que rodean al grano, glumas, están pegadas a él, y es necesario para despegarlas un tipo de molino particular: el rabil o pisón."
+ },
+ "tarifas": {
+  "alta": "Temporada alta: del 1 de julio al 31 de agosto, y Semana Santa (de Domingo de Ramos a Lunes de Pascua), incluidos.",
+  "baja": "Temporada baja: el resto del año.",
+  "descuento": { "nochesMasDe": 7, "porcentaje": 10, "texto": "Más de 7 noches: 10 % de descuento sobre el total." },
+  "camaExtra": 5,
+  "mascota": 5,
+  "nota": "Precio por noche y apartamento."
+ },
+ "condiciones": {
+  "anticipo": 30,
+  "cancelacion": [
+   { "cuando": "Entre 30 y 15 días antes", "pierdes": "Nada: se devuelve el anticipo entero" },
+   { "cuando": "Entre 15 y 7 días antes", "pierdes": "La mitad del anticipo" },
+   { "cuando": "7 días antes o menos", "pierdes": "Todo lo entregado" },
+   { "cuando": "Con más de 30 días", "pierdes": "Por confirmar (su web no lo dice)" }
+  ],
+  "porConfirmar": ["Hora de entrada y de salida", "Mínimo de noches", "Si la cama supletoria y la mascota se cobran por noche o por estancia", "Si la Semana Santa sigue siendo temporada alta"]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "nota": "Galerías por estancia, con las estancias y las fotos de cada ficha de su web (ref/raw/p_apartamento.php_*.txt). Son sus miniaturas de 513×264: se sirven a ese tamaño, nunca ampliadas. PENDIENTES pide al dueño los originales; cuando lleguen, se cambia «fichero» por el original y se añaden anchos en scripts/fotos.py.",
+ "apartamentos": {
+  "nuberu": [
+   { "estancia": "Dormitorio", "foto": "g-nuberu-dormitorio", "fichero": "img_apartamentos_nuberu_dormitorio.jpg", "alt": "Dormitorio del Nuberu, con cama de matrimonio" },
+   { "estancia": "Dormitorio", "foto": "g-nuberu-dormitorio2", "fichero": "img_apartamentos_nuberu_dormitorio2.jpg", "alt": "Otra vista del dormitorio del Nuberu" },
+   { "estancia": "Salón", "foto": "g-nuberu-salon", "fichero": "img_apartamentos_nuberu_salon.jpg", "alt": "Salón del Nuberu" },
+   { "estancia": "Cocina", "foto": "g-nuberu-cocina", "fichero": "img_apartamentos_nuberu_cocina.jpg", "alt": "Cocina del Nuberu" },
+   { "estancia": "Baño", "foto": "g-nuberu-bano", "fichero": "img_apartamentos_nuberu_bano.jpg", "alt": "Baño del Nuberu" },
+   { "estancia": "Exterior", "foto": "g-nuberu-exterior", "fichero": "img_apartamentos_nuberu_exterior.jpg", "alt": "Exterior del Nuberu" }
+  ],
+  "trasgu": [
+   { "estancia": "Dormitorio", "foto": "g-trasgu-dormitorio", "fichero": "img_apartamentos_trasgu_dormitorio.jpg", "alt": "Dormitorio del Trasgu, con cama de matrimonio" },
+   { "estancia": "Dormitorio", "foto": "g-trasgu-dormitorio2", "fichero": "img_apartamentos_trasgu_dormitorio2.jpg", "alt": "Otra vista del dormitorio del Trasgu" },
+   { "estancia": "Salón", "foto": "g-trasgu-salon", "fichero": "img_apartamentos_trasgu_salon.jpg", "alt": "Salón del Trasgu" },
+   { "estancia": "Cocina", "foto": "g-trasgu-cocina", "fichero": "img_apartamentos_trasgu_cocina.jpg", "alt": "Cocina del Trasgu" },
+   { "estancia": "Baño", "foto": "g-trasgu-bano", "fichero": "img_apartamentos_trasgu_bano.jpg", "alt": "Baño del Trasgu" },
+   { "estancia": "Exterior", "foto": "g-trasgu-exterior", "fichero": "img_apartamentos_trasgu_exterior.jpg", "alt": "Exterior del Trasgu" }
+  ],
+  "cuelebre": [
+   { "estancia": "Dormitorio", "foto": "g-cuelebre-dormitorio", "fichero": "img_apartamentos_cuelebre_dormitorio.jpg", "alt": "Dormitorio doble del Cuélebre" },
+   { "estancia": "Dormitorio", "foto": "g-cuelebre-dormitorio2", "fichero": "img_apartamentos_cuelebre_dormitorio2.jpg", "alt": "Otra vista del dormitorio del Cuélebre" },
+   { "estancia": "Salón", "foto": "g-cuelebre-salon", "fichero": "img_apartamentos_cuelebre_salon.jpg", "alt": "Salón del Cuélebre" },
+   { "estancia": "Cocina", "foto": "g-cuelebre-cocina", "fichero": "img_apartamentos_cuelebre_cocina.jpg", "alt": "Cocina del Cuélebre" },
+   { "estancia": "Baño", "foto": "g-cuelebre-bano", "fichero": "img_apartamentos_cuelebre_bano.jpg", "alt": "Baño del Cuélebre" },
+   { "estancia": "Exterior", "foto": "g-cuelebre-exterior", "fichero": "img_apartamentos_cuelebre_exterior.jpg", "alt": "Exterior del Cuélebre" }
+  ],
+  "xana": [
+   { "estancia": "Dormitorio", "foto": "g-xana-dormitorio", "fichero": "img_apartamentos_xana_dormitorio.jpg", "alt": "Dormitorio de matrimonio de la Xana" },
+   { "estancia": "Dormitorio doble", "foto": "g-xana-dormitorio-doble", "fichero": "img_apartamentos_xana_dormitorio_doble.jpg", "alt": "Dormitorio doble de la Xana" },
+   { "estancia": "Salón", "foto": "g-xana-salon", "fichero": "img_apartamentos_xana_salon.jpg", "alt": "Salón de la Xana" },
+   { "estancia": "Cocina", "foto": "g-xana-cocina", "fichero": "img_apartamentos_xana_cocina.jpg", "alt": "Cocina de la Xana" },
+   { "estancia": "Baño", "foto": "g-xana-bano", "fichero": "img_apartamentos_xana_bano.jpg", "alt": "Baño de la Xana" },
+   { "estancia": "Exterior", "foto": "g-xana-exterior", "fichero": "img_apartamentos_xana_exterior.jpg", "alt": "Exterior de la Xana" }
+  ],
+  "mesoria": [
+   { "estancia": "Dormitorio", "foto": "g-mesoria-dormitorio", "fichero": "img_apartamentos_mesoria_llit.jpg", "alt": "Dormitorio de matrimonio de la Mesoria" },
+   { "estancia": "Cocina-comedor", "foto": "g-mesoria-comedor", "fichero": "img_apartamentos_mesoria_comedor.jpg", "alt": "Cocina-comedor de la Mesoria" },
+   { "estancia": "Jardín común", "foto": "g-mesoria-jardin", "fichero": "img_apartamentos_mesoria_patio.jpg", "alt": "Jardín común de la casa de Proaza" },
+   { "estancia": "Baño", "foto": "g-mesoria-bano", "fichero": "img_apartamentos_mesoria_bano.jpg", "alt": "Baño de la Mesoria" }
+  ],
+  "pison": [
+   { "estancia": "Dormitorio de matrimonio", "foto": "g-pison-dormitorio", "fichero": "img_apartamentos_pison_dormitorio.jpg", "alt": "Dormitorio de matrimonio del Pisón" },
+   { "estancia": "Dormitorio doble", "foto": "g-pison-dormitorio-doble", "fichero": "img_apartamentos_pison_dormitorio_doble.jpg", "alt": "Dormitorio doble del Pisón" },
+   { "estancia": "Salón", "foto": "g-pison-salon", "fichero": "img_apartamentos_pison_salon.jpg", "alt": "Salón del Pisón" },
+   { "estancia": "Cocina", "foto": "g-pison-cocina", "fichero": "img_apartamentos_pison_cocina.jpg", "alt": "Cocina del Pisón" },
+   { "estancia": "Jardín común", "foto": "g-pison-jardin", "fichero": "img_apartamentos_pison_jardin.jpg", "alt": "Jardín común de la casa de Proaza, con sombrillas" },
+   { "estancia": "Baño", "foto": "g-pison-bano", "fichero": "img_apartamentos_pison_bano.jpg", "alt": "Baño del Pisón" }
+  ]
+ }
+}

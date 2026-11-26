@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Propuesta de web para Apartamentos Rurales La Escanda (Proaza y Villanueva de Santo Adriano). No encargada: en local,
+     sin publicar. Datos de su propia web (ref/DATOS-ESCANDA.md). Se genera con construir.mjs: editar index.src.html. -->
+<title>La Escanda · Apartamentos rurales en Villanueva y Proaza, en la Senda del Oso</title>
+<meta name="description" content="Seis apartamentos rurales en dos casas del valle del Trubia (Asturias), Villanueva y Proaza, unidas por la Senda del Oso: los cuatro de la mitología asturiana y los dos del pan de escanda.">
+<meta property="og:title" content="La Escanda · Los seres del valle">
+<meta property="og:description" content="Seis apartamentos rurales en dos casas unidas por la Senda del Oso.">
+<!--parte:partes/cabeza.html-->
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<!--parte:partes/iconos.html-->
+<!--sprite-->
+<!--parte:partes/cabecera.html-->
+
+<main id="contenido">
+
+  <!-- 1. PORTADA «Los seres del valle»: el valle real en penumbra de pizarra; un candil descubre a los cuatro seres -->
+  <section class="portada noche" id="portada" aria-labelledby="t-portada">
+    <div class="portada__escena" id="escena" data-modulo="candil">
+      <div class="escena__lienzo">
+        <img data-foto="valle" alt="El valle del Trubia: laderas de bosque con peñas de caliza, un prado con dos casas y el cielo entre las cumbres" sizes="(max-width: 899px) 240vw, 116vw" loading="eager" fetchpriority="high">
+      </div>
+      <div class="penumbra" id="penumbra" aria-hidden="true"></div>
+      <!-- los seres van en otra capa con la MISMA geometría que la foto, por encima del velo y de la penumbra: la luz los
+           enciende con su opacidad (js/candil.js) -->
+      <div class="escena__lienzo escena__lienzo--seres">
+        <svg class="escena__seres" viewBox="0 0 1920 1048" preserveAspectRatio="none" role="group" aria-label="Los cuatro seres escondidos en el valle">
+<!--escena-seres-->
+        </svg>
+      </div>
+      <div class="llama" id="llama" aria-hidden="true"><i></i></div>
+      <div class="rotulos" id="rotulos">
+<!--rotulos-->
+      </div>
+    </div>
+    <div class="env portada__in">
+      <div class="portada__texto">
+        <h1 class="portada__tit" id="t-portada">Hubo un tiempo en que en este valle no solo vivían humanos</h1>
+        <p class="portada__sub">Seis apartamentos rurales en dos casas del valle del Trubia, Villanueva y Proaza, unidas por la Senda del Oso.</p>
+        <p class="portada__acc">
+          <a class="btn btn--principal" href="#reservar">Ver fechas</a>
+          <a class="btn btn--linea" href="#villanueva">Los apartamentos</a>
+        </p>
+        <div class="cuaderno" id="cuaderno">
+          <p class="cuaderno__pista" id="cuaderno-pista" aria-live="polite"><span class="pista pista--puntero">Lleva la luz por el valle: hay cuatro escondidos.</span><span class="pista pista--dedo">Arrastra la luz con el dedo: hay cuatro escondidos.</span><span class="pista pista--quieta">Los cuatro de Villanueva, escondidos en el valle.</span></p>
+          <ol class="cuaderno__lista">
+<!--cuaderno-->
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DOS CASAS, UNA SENDA -->
+  <section class="casas" id="casas" aria-labelledby="t-casas">
+    <div class="env casas__in">
+      <h2 class="sec-tit casas__tit" id="t-casas">Dos casas, una senda</h2>
+      <figure class="casas__foto casas__foto--v">
+        <img data-foto="casa-villanueva" alt="La casa de Villanueva: dos plantas forradas de madera rojiza con muchas ventanas, sobre un bajo de piedra, con el monte detrás" sizes="(max-width: 899px) 92vw, 40vw">
+        <figcaption><b>Villanueva</b> (Santo Adriano). Nuberu, Trasgu, Cuélebre y Xana.</figcaption>
+      </figure>
+      <div class="casas__senda">
+<!--senda-dibujo-->
+        <p class="casas__km"><span class="cifra">{{KM}}</span> km por la Senda del Oso</p>
+        <ul class="casas__modos">
+          <li><svg class="ico" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-pie" width="22" height="22"/></svg><span class="cifra">{{MIN_PIE}}</span> min a pie</li>
+          <li><svg class="ico" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-bici" width="22" height="22"/></svg><span class="cifra">{{MIN_BICI}}</span> min en bici</li>
+        </ul>
+        <p class="casas__nota">De puerta a puerta. A pie y en bici, a velocidad declarada (4,5 y 15 km/h).</p>
+      </div>
+      <figure class="casas__foto casas__foto--p">
+        <img data-foto="casa-proaza" alt="La casa de Proaza: casona amarilla de dos plantas con galerías acristaladas oscuras y escaleras de piedra" sizes="(max-width: 899px) 92vw, 40vw">
+        <figcaption><b>Proaza</b>. Mesoria y Pisón.</figcaption>
+      </figure>
+      <blockquote class="casas__frase"><p>«<!--frase-puertas-->»</p></blockquote>
+<!--video-->
+    </div>
+  </section>
+
+  <!-- 3. EL CUENTO · VILLANUEVA -->
+  <section class="cuento noche" id="villanueva" aria-labelledby="t-villanueva">
+    <div class="env">
+      <div class="cuento__cab">
+        <h2 class="sec-tit" id="t-villanueva">El cuento, en Villanueva</h2>
+        <p class="sec-sub">«<!--frase-villanueva-->»</p>
+      </div>
+<!--pestanas-->
+      <div class="fichas fichas--cuento" id="fichas-villanueva">
+<!--fichas-villanueva-->
+      </div>
+      <p class="fino">En Villanueva no se admiten mascotas. Desde <span class="cifra">{{DESDE_V}} €</span> la noche.</p>
+    </div>
+  </section>
+
+  <!-- 4. EL GRANO · PROAZA -->
+  <section class="grano" id="proaza" aria-labelledby="t-proaza">
+    <div class="env">
+      <div class="grano__cab">
+        <h2 class="sec-tit" id="t-proaza">El grano, en Proaza</h2>
+        <p class="sec-sub">«<!--frase-escanda-->» Por eso los dos apartamentos de esta casa llevan nombres de la escanda.</p>
+        <p class="grano__mascotas"><svg class="ico" width="30" height="30" aria-hidden="true" focusable="false"><use href="#i-mascota" width="30" height="30"/></svg><span><b>Aquí sí entran mascotas.</b> En los dos, con 5 € de suplemento.</span></p>
+      </div>
+      <div class="fichas fichas--grano">
+<!--fichas-proaza-->
+      </div>
+<!--vistazo-->
+    </div>
+  </section>
+
+  <!-- 5. DE CASA A CASA POR LA SENDA: el 3D (módulo del agente Lugar 3D; aquí solo el hueco y su respaldo) -->
+  <section class="lugar noche" id="lugar" aria-labelledby="t-lugar">
+    <div class="env lugar__cab">
+      <h2 class="sec-tit" id="t-lugar">De casa a casa por la Senda</h2>
+      <p class="sec-sub"><span class="cifra">{{KM}} km</span> de la puerta de Villanueva a la de Proaza. <!--ferrocarril--></p>
+    </div>
+    <div data-modulo="lugar">
+<!--lugar-respaldo-->
+    </div>
+  </section>
+
+  <!-- 6. QUÉ HAY ALREDEDOR: desde las dos casas -->
+  <section class="alrededor" id="alrededor" aria-labelledby="t-alrededor">
+    <div class="env">
+      <h2 class="sec-tit" id="t-alrededor">Qué hay alrededor</h2>
+      <p class="sec-sub">Elige de qué casa sales y cuánto tiempo tienes: la luz llega hasta donde da el coche en ese rato.</p>
+<!--alrededor-->
+    </div>
+  </section>
+
+  <!-- 7. RESERVAR: ocupación real + WhatsApp -->
+  <section class="reservar" id="reservar" aria-labelledby="t-reservar">
+    <div class="env">
+      <h2 class="sec-tit" id="t-reservar">Elige fechas</h2>
+      <p class="sec-sub">Ellos reservan por teléfono o WhatsApp. Aquí ves qué noches están libres, cuánto sale y les escribes con todo ya puesto.</p>
+<!--reserva-->
+    </div>
+  </section>
+
+  <!-- 8. CÓMO LLEGAR Y CONTACTO -->
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+<!--contacto-->
+  </section>
+
+</main>
+
+<!--parte:partes/pie.html-->
+
+<!--datos-->
+<script src="js/ahora.js" defer></script>
+<script src="js/candil.js" defer></script>
+<script src="js/rosa.js" defer></script>
+<script src="js/reserva.js" defer></script>
+<script src="js/lugar.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

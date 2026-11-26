@@ -1,0 +1,21 @@
+{
+ "name": "La Escanda · Apartamentos rurales",
+ "short_name": "La Escanda",
+ "lang": "es",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#2E343E",
+ "theme_color": "#2E343E",
+ "icons": [
+  {
+   "src": "marca/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "marca/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

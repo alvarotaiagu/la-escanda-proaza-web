@@ -1,0 +1,124 @@
+/* La Escanda · «Los seres del valle» · base: variables, letras, botones y utilidades.
+   VARIABLES COMUNES del contrato con Lugar 3D (las define la Web; Lugar solo las LEE): --fondo, --superficie, --texto,
+   --texto-suave, --pizarra, --oro, --oro-texto, --linea, --letra-titular, --letra-texto, --letra-cifras (y --boton,
+   --sobre-boton, --foco, --gutter, --ancho, --cabecera, --radio).
+   Dos superficies de un solo sistema: el DÍA DEL GRANO (:root, claro y cálido: la harina y la paja de la escanda, la
+   casona amarilla de Proaza) y la NOCHE DEL CUENTO (.noche y #lugar: la pizarra de sus dibujos). Un solo acento: el oro
+   de la escanda de su logo. Contraste: node scripts/paleta.mjs. */
+:root {
+  /* la marca, medida en sus PNG (img_logo.png y los cuatro seres): rgb(46,52,62) y rgb(194,141,44) */
+  --pizarra: #2E343E;
+  --oro: #C28D2C;              /* dibujos, tejado, espigas, filetes y superficies; nunca texto pequeño sobre claro */
+  /* el día del grano */
+  --fondo: #EFEADD;
+  --fondo-2: #E5DECB;
+  --superficie: #F7F4EB;
+  --texto: #2E343E;            /* la pizarra de la marca como tinta */
+  --texto-suave: #575C64;
+  --oro-texto: #7A5410;        /* el oro como texto y enlaces sobre claro (el de la marca no llega a 4,5:1) */
+  --linea: #D3CBB5;
+  --linea-fuerte: #9F9783;
+  --boton: #2E343E;            /* el botón principal en el día: pizarra, como el fondo de sus dibujos */
+  --boton-fuerte: #1F242B;
+  --sobre-boton: #F7F4EB;
+  --foco: #7A5410;
+  --libre: #4F6B3A;            /* noche libre en el calendario (texto y marca) */
+  --ocupado: #9A9384;
+
+  --letra-titular: "Dosis", "Dosis reserva", "Arial Narrow", system-ui, sans-serif;
+  --letra-texto: "Lexend", "Lexend reserva", system-ui, sans-serif;
+  --letra-cifras: "Dosis", "Dosis reserva", system-ui, sans-serif;
+
+  --gutter: clamp(16px, 3.6vw, 48px);
+  --ancho: 1320px;
+  --cabecera: 68px;
+  --radio: 10px;               /* una sola escala: fotos, cajas, botones y mandos (como el canto de sus tarjetas) */
+  --suave: cubic-bezier(.22, 1, .36, 1);
+  --seccion: clamp(4.5rem, 10vw, 8.5rem);
+}
+
+/* la noche del cuento: portada, Villanueva, la Senda y el pie. #lugar es SIEMPRE oscura (contrato con Lugar 3D). */
+.noche, #lugar {
+  --fondo: #2E343E;
+  --fondo-2: #262B33;
+  --superficie: #373E49;
+  --texto: #F2EDE1;
+  --texto-suave: #BFC2C6;
+  --oro-texto: #DDAA4A;
+  --linea: #4A525E;
+  --linea-fuerte: #6B7380;
+  --boton: #C28D2C;            /* en la noche, el botón es del oro de la marca con letra de pizarra honda: WCAG 5,3:1;
+                                  APCA Lc 45, justo para 16 px: por eso su letra va en seminegrita (scripts/paleta.mjs) */
+  --boton-fuerte: #D49C38;
+  --sobre-boton: #1F242B;
+  --foco: #DDAA4A;
+  --libre: #A9C48D;
+  --ocupado: #6B7380;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: calc(var(--cabecera) + 12px); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--letra-texto); font-weight: 350; font-size: 1.0625rem; line-height: 1.62; overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, svg, picture { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+b, strong { font-weight: 600; }
+a { color: var(--oro-texto); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+small { font-size: .86em; }
+[hidden] { display: none !important; }
+::selection { background: var(--oro); color: #1F242B; }
+
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.saltar { position: fixed; left: 12px; top: -80px; z-index: 200; padding: .7rem 1rem; background: var(--pizarra); color: #F2EDE1; border-radius: var(--radio); }
+.saltar:focus { top: 12px; }
+.sprite { position: absolute; }
+.ico { flex: none; fill: currentColor; }
+.cifra { font-family: var(--letra-cifras); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; letter-spacing: .01em; }
+
+.env { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* titulares: Dosis gruesa, como «LA ESCANDA» del logo */
+.sec-tit { font-family: var(--letra-titular); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; max-width: 20ch; }
+.sec-sub { margin-top: 1.1rem; max-width: 60ch; font-size: clamp(1.05rem, 1.3vw, 1.18rem); color: var(--texto-suave); text-wrap: pretty; }
+.sub-tit { font-family: var(--letra-titular); font-weight: 700; font-size: 1.4rem; letter-spacing: .005em; }
+.fino { margin-top: 1.4rem; max-width: 76ch; font-size: .9rem; color: var(--texto-suave); }
+
+/* botones: el canto redondeado de sus tarjetas */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: .7rem 1.35rem; border: 1.5px solid transparent; border-radius: var(--radio); font-family: var(--letra-texto); font-weight: 500; font-size: 1rem; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .16s var(--suave); }
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn--principal { background: var(--boton); color: var(--sobre-boton); }
+.noche .btn--principal, .cookies .btn--principal { font-weight: 600; }
+.btn--linea { border-color: var(--linea-fuerte); color: var(--texto); background: transparent; }
+.btn--grande { min-height: 58px; padding-inline: 1.7rem; font-size: 1.08rem; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--principal:hover { background: var(--boton-fuerte); }
+  .btn--linea:hover { border-color: var(--texto); }
+}
+
+/* tablas */
+.tabla-caja { overflow-x: auto; }
+.tabla th, .tabla td { padding: .7rem .9rem .7rem 0; text-align: left; vertical-align: top; }
+.tabla thead th { font-size: .82rem; font-weight: 500; color: var(--texto-suave); border-bottom: 1px solid var(--linea-fuerte); }
+.tabla tbody tr + tr { border-top: 1px solid var(--linea); }
+.tabla th[scope="row"] { font-weight: 500; }
+.tabla th small { display: block; font-weight: 350; color: var(--texto-suave); }
+
+/* el foco del teclado. Sin JS: contorno redondeado en el oro de texto. Con JS (html.foco-propio): el tejado del logo
+   sobre lo enfocado (un marco con el caballete encima), dibujado por main.js. */
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+html.foco-propio :focus-visible { outline-color: transparent; }
+.foco-tejado { position: absolute; left: 0; top: 0; z-index: 120; pointer-events: none; overflow: visible; color: var(--foco); opacity: 0; }
+.foco-tejado.es-fijo { position: fixed; }
+.foco-tejado.es-visible { opacity: 1; }
+.foco-tejado path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.foco-tejado__techo { stroke-width: 2.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

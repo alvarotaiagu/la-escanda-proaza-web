@@ -1,0 +1,634 @@
+{
+ "fuente": "OSRM: router.project-osrm.org (coche); datos de © colaboradores de OpenStreetMap, ODbL",
+ "fecha": "2026-11-26",
+ "nota": "Tiempos de OSRM con velocidades teóricas, sin tráfico ni paradas: orientativos. snap = metros del punto pedido a la carretera.",
+ "casas": {
+  "villanueva": {
+   "lat": 43.271878,
+   "lon": -6.00086
+  },
+  "proaza": {
+   "lat": 43.249914,
+   "lon": -6.018259
+  }
+ },
+ "senda": {
+  "kmTotal": 3.42,
+  "minutosAPie": 46,
+  "minutosEnBici": 14
+ },
+ "orden": [
+  "xanas",
+  "tunon",
+  "casaoso",
+  "torre",
+  "bandujo",
+  "quiros",
+  "colegiata",
+  "prehistoria",
+  "huerta",
+  "somiedo",
+  "oviedo",
+  "gijon",
+  "cudillero",
+  "aeropuerto"
+ ],
+ "sitios": {
+  "xanas": {
+   "nombre": "Desfiladero de las Xanas",
+   "tipo": "Ruta a pie por un desfiladero de roca. Sale del área recreativa de Las Xanas",
+   "grupo": "valle",
+   "destacado": true,
+   "desde": {
+    "villanueva": {
+     "km": 0.7,
+     "min": 1,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      16
+     ],
+     "recta": 0.64,
+     "rumbo": 61
+    },
+    "proaza": {
+     "km": 3.7,
+     "min": 5,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      16
+     ],
+     "recta": 3.39,
+     "rumbo": 36
+    }
+   },
+   "osm": "way/1432069239",
+   "osmNombre": "Área recreativa Las Xanas",
+   "lat": 43.27468,
+   "lon": -5.9939
+  },
+  "tunon": {
+   "nombre": "Santo Adriano de Tuñón",
+   "tipo": "Iglesia prerrománica",
+   "grupo": "valle",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 2.9,
+     "min": 4,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      18
+     ],
+     "recta": 2.72,
+     "rumbo": 35
+    },
+    "proaza": {
+     "km": 5.9,
+     "min": 8,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      18
+     ],
+     "recta": 5.53,
+     "rumbo": 33
+    }
+   },
+   "osm": "way/223422545",
+   "osmNombre": "Santo Adriano de Tuñón",
+   "lat": 43.29185,
+   "lon": -5.98152
+  },
+  "casaoso": {
+   "nombre": "Casa del Oso",
+   "tipo": "Centro de interpretación del oso pardo",
+   "grupo": "valle",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 2.1,
+     "min": 3,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      7
+     ],
+     "recta": 1.93,
+     "rumbo": 207
+    },
+    "proaza": {
+     "km": 0.9,
+     "min": 1,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      7
+     ],
+     "recta": 0.9,
+     "rumbo": 36
+    }
+   },
+   "osm": "node/1077046436",
+   "osmNombre": "Casa del Oso",
+   "lat": 43.25648,
+   "lon": -6.01181,
+   "senda": {
+    "villanueva": 2.06,
+    "proaza": 1.36
+   }
+  },
+  "torre": {
+   "nombre": "Torre de Proaza",
+   "tipo": "Torreón medieval",
+   "grupo": "valle",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 2.2,
+     "min": 3,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      35
+     ],
+     "recta": 2.06,
+     "rumbo": 210
+    },
+    "proaza": {
+     "km": 0.8,
+     "min": 1,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      35
+     ],
+     "recta": 0.76,
+     "rumbo": 29
+    }
+   },
+   "osm": "node/1077026423",
+   "osmNombre": "Torreón medieval",
+   "lat": 43.2559,
+   "lon": -6.01364,
+   "senda": {
+    "villanueva": 2.39,
+    "proaza": 1.03
+   }
+  },
+  "bandujo": {
+   "nombre": "Bandujo",
+   "tipo": "Pueblo medieval. El camino a pie sale de la Senda",
+   "grupo": "valle",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 12.7,
+     "min": 26,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      14
+     ],
+     "recta": 8.07,
+     "rumbo": 224
+    },
+    "proaza": {
+     "km": 9.8,
+     "min": 22,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      14
+     ],
+     "recta": 5.38,
+     "rumbo": 232
+    }
+   },
+   "osm": "way/851943760",
+   "osmNombre": "Iglesia de Santa Maria de Bandujo",
+   "lat": 43.21997,
+   "lon": -6.07043
+  },
+  "quiros": {
+   "nombre": "Museo Etnográfico de Quirós",
+   "tipo": "Museo, en Bárzana",
+   "grupo": "montana",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 16.1,
+     "min": 19,
+     "carreteras": [
+      "AS-228",
+      "AS-229"
+     ],
+     "snap": [
+      12,
+      17
+     ],
+     "recta": 11.92,
+     "rumbo": 173
+    },
+    "proaza": {
+     "km": 13.2,
+     "min": 15,
+     "carreteras": [
+      "AS-228",
+      "AS-229"
+     ],
+     "snap": [
+      13,
+      17
+     ],
+     "recta": 9.81,
+     "rumbo": 163
+    }
+   },
+   "osm": "node/2006482079",
+   "osmNombre": "Museo Etnográfico de Quirós",
+   "lat": 43.16539,
+   "lon": -5.98369
+  },
+  "colegiata": {
+   "nombre": "Colegiata de Teverga",
+   "tipo": "Colegiata de San Pedro",
+   "grupo": "montana",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 18.1,
+     "min": 22,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      23
+     ],
+     "recta": 15.03,
+     "rumbo": 213
+    },
+    "proaza": {
+     "km": 15.1,
+     "min": 18,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      23
+     ],
+     "recta": 12.21,
+     "rumbo": 214
+    }
+   },
+   "osm": "relation/7532441",
+   "osmNombre": "Colegiata de San Pedro de Teverga",
+   "lat": 43.15868,
+   "lon": -6.10214
+  },
+  "prehistoria": {
+   "nombre": "Parque de la Prehistoria",
+   "tipo": "Museo y réplicas de arte rupestre, en Teverga",
+   "grupo": "montana",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 21.3,
+     "min": 25,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      111
+     ],
+     "recta": 16.21,
+     "rumbo": 202
+    },
+    "proaza": {
+     "km": 18.3,
+     "min": 21,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      111
+     ],
+     "recta": 13.42,
+     "rumbo": 200
+    }
+   },
+   "osm": "way/218722112",
+   "osmNombre": "Parque de la Prehistoria",
+   "lat": 43.13678,
+   "lon": -6.07605
+  },
+  "huerta": {
+   "nombre": "Cueva Huerta",
+   "tipo": "Cueva con visitas guiadas, en Teverga",
+   "grupo": "montana",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 23.9,
+     "min": 28,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      12,
+      40
+     ],
+     "recta": 17.15,
+     "rumbo": 196
+    },
+    "proaza": {
+     "km": 21,
+     "min": 24,
+     "carreteras": [
+      "AS-228"
+     ],
+     "snap": [
+      13,
+      40
+     ],
+     "recta": 14.43,
+     "rumbo": 193
+    }
+   },
+   "osm": "node/1270699628",
+   "osmNombre": "Cueva Huerta",
+   "lat": 43.12336,
+   "lon": -6.05793
+  },
+  "somiedo": {
+   "nombre": "Somiedo",
+   "tipo": "Parque natural. Pola de Somiedo",
+   "grupo": "montana",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 46.8,
+     "min": 54,
+     "carreteras": [
+      "AS-228",
+      "AS-265",
+      "AS-227"
+     ],
+     "snap": [
+      12,
+      5
+     ],
+     "recta": 28.76,
+     "rumbo": 226
+    },
+    "proaza": {
+     "km": 43.8,
+     "min": 50,
+     "carreteras": [
+      "AS-228",
+      "AS-265",
+      "AS-227"
+     ],
+     "snap": [
+      13,
+      5
+     ],
+     "recta": 26.07,
+     "rumbo": 228
+    }
+   },
+   "osm": "node/128529689",
+   "osmNombre": "Pola de Somiedo",
+   "lat": 43.09315,
+   "lon": -6.25725
+  },
+  "oviedo": {
+   "nombre": "Oviedo",
+   "tipo": "Ciudad",
+   "grupo": "fuera",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 24.5,
+     "min": 28,
+     "carreteras": [
+      "AS-228",
+      "A-63R",
+      "A-63",
+      "N-630"
+     ],
+     "snap": [
+      12,
+      16
+     ],
+     "recta": 15.89,
+     "rumbo": 51
+    },
+    "proaza": {
+     "km": 27.4,
+     "min": 32,
+     "carreteras": [
+      "AS-228",
+      "A-63R",
+      "A-63",
+      "N-630"
+     ],
+     "snap": [
+      13,
+      16
+     ],
+     "recta": 18.55,
+     "rumbo": 48
+    }
+   },
+   "osm": "node/493395619",
+   "osmNombre": "Oviedo",
+   "lat": 43.36186,
+   "lon": -5.84836
+  },
+  "gijon": {
+   "nombre": "Gijón",
+   "tipo": "Ciudad y playa",
+   "grupo": "fuera",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 54.9,
+     "min": 49,
+     "carreteras": [
+      "AS-228",
+      "A-63R",
+      "A-63",
+      "A-66",
+      "A-66R",
+      "A-8",
+      "GJ-81"
+     ],
+     "snap": [
+      12,
+      43
+     ],
+     "recta": 40.84,
+     "rumbo": 42
+    },
+    "proaza": {
+     "km": 57.8,
+     "min": 53,
+     "carreteras": [
+      "AS-228",
+      "A-63R",
+      "A-63",
+      "A-66",
+      "A-66R",
+      "A-8",
+      "GJ-81"
+     ],
+     "snap": [
+      13,
+      43
+     ],
+     "recta": 43.6,
+     "rumbo": 41
+    }
+   },
+   "osm": "node/529391484",
+   "osmNombre": "Gijón",
+   "lat": 43.54494,
+   "lon": -5.66275
+  },
+  "cudillero": {
+   "nombre": "Cudillero",
+   "tipo": "Pueblo marinero y playa",
+   "grupo": "fuera",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 57.2,
+     "min": 61,
+     "carreteras": [
+      "AS-228",
+      "N-634",
+      "AS-353",
+      "AS-237",
+      "AS-236",
+      "AS-236a",
+      "AS-16",
+      "A-8",
+      "CU-3"
+     ],
+     "snap": [
+      12,
+      5
+     ],
+     "recta": 34.46,
+     "rumbo": 340
+    },
+    "proaza": {
+     "km": 60.1,
+     "min": 64,
+     "carreteras": [
+      "AS-228",
+      "N-634",
+      "AS-353",
+      "AS-237",
+      "AS-236",
+      "AS-236a",
+      "AS-16",
+      "A-8",
+      "CU-3"
+     ],
+     "snap": [
+      13,
+      5
+     ],
+     "recta": 36.34,
+     "rumbo": 344
+    }
+   },
+   "osm": "node/69248638",
+   "osmNombre": "Cudillero",
+   "lat": 43.56333,
+   "lon": -6.14581
+  },
+  "aeropuerto": {
+   "nombre": "Aeropuerto de Asturias",
+   "tipo": "Aeropuerto",
+   "grupo": "fuera",
+   "destacado": false,
+   "desde": {
+    "villanueva": {
+     "km": 50.4,
+     "min": 57,
+     "carreteras": [
+      "AS-228",
+      "N-634",
+      "AS-353",
+      "AS-237",
+      "AS-236",
+      "AS-236a",
+      "AS-16",
+      "A-8",
+      "AI-82"
+     ],
+     "snap": [
+      12,
+      226
+     ],
+     "recta": 32.32,
+     "rumbo": 355
+    },
+    "proaza": {
+     "km": 53.4,
+     "min": 61,
+     "carreteras": [
+      "AS-228",
+      "N-634",
+      "AS-353",
+      "AS-237",
+      "AS-236",
+      "AS-236a",
+      "AS-16",
+      "A-8",
+      "AI-82"
+     ],
+     "snap": [
+      13,
+      226
+     ],
+     "recta": 34.68,
+     "rumbo": 358
+    }
+   },
+   "osm": "way/35951935",
+   "osmNombre": "Aeropuerto de Asturias",
+   "lat": 43.5616,
+   "lon": -6.03307
+  }
+ }
+}

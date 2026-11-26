@@ -1,0 +1,189 @@
+/* ------------------------------------------------------------------
+   La Escanda · lugar.css · «De casa a casa por la Senda» (agente Lugar 3D)
+   Todo va bajo .lugar-mod (la clase que js/lugar.js pone en [data-modulo="lugar"]).
+   Lee las variables comunes de #lugar (las define Web en css/base.css; #lugar es
+   una sección oscura); los valores de detrás son solo de respaldo. No define
+   colores de marca. El escenario del 3D lleva texto claro con velos sobre la
+   imagen: se lee sea cual sea la paleta de la página.
+   ------------------------------------------------------------------ */
+.lugar-mod {
+  --l-fondo: var(--fondo, #1d2328);
+  --l-sup: var(--superficie, #262d33);
+  --l-texto: var(--texto, #f2ede3);
+  --l-suave: var(--texto-suave, #b8b2a6);
+  --l-oro: var(--lugar-trazo, var(--oro, #c18d2d));
+  --l-oro-texto: var(--oro-texto, var(--oro, #d9a54a));
+  --l-pizarra: var(--sobre-boton, var(--pizarra, #2d353d));     /* la letra sobre el oro */
+  --l-linea: var(--linea, rgba(242, 237, 227, .2));
+  --l-tit: var(--letra-titular, Georgia, 'Times New Roman', serif);
+  --l-txt: var(--letra-texto, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  --l-cif: var(--letra-cifras, var(--letra-texto, system-ui, -apple-system, 'Segoe UI', sans-serif));
+  --l-foco: var(--foco, #fff);
+  --lugar-arriba: var(--cabecera, 0px);
+  --lugar-pista: 560vh;
+  position: relative;
+  color: var(--l-texto);
+  font-family: var(--l-txt);
+}
+.lugar-mod *, .lugar-mod *::before, .lugar-mod *::after { box-sizing: border-box; }
+.lugar-mod p, .lugar-mod ol, .lugar-mod figure { margin: 0; }
+.lugar-mod ol { padding: 0; list-style: none; }
+.lugar-mod[data-modo="3d"] .lugar__planob { display: none; }
+.lugar-mod[data-modo="plano"] .lugar__pista { display: none; }
+.lugar__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ============ botones ============ */
+.lugar__btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55em 1.3em;
+  border: 1px solid transparent; border-radius: 999px; background: var(--l-oro); color: var(--l-pizarra);
+  font: 600 .95rem/1.1 var(--l-txt); letter-spacing: .01em; cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .7, .2, 1), background-color .18s ease, border-color .18s ease;
+}
+.lugar__btn:hover { transform: translateY(-1px); }
+.lugar__btn:active { transform: translateY(0) scale(.98); }
+.lugar__btn--suave { min-height: 40px; padding: .45em 1em; background: rgba(20, 24, 28, .62); color: #f6f2ea; border-color: rgba(255, 255, 255, .38); font-weight: 500; font-size: .85rem; }
+.lugar__btn--suave:hover { background: rgba(20, 24, 28, .84); border-color: rgba(255, 255, 255, .7); }
+.lugar-mod :focus-visible { outline: 2px solid var(--l-foco); outline-offset: 3px; }
+
+/* ============ el paseo: pista alta y escenario pegado ============ */
+.lugar__pista { position: relative; height: var(--lugar-pista); }
+.lugar__escenario {
+  position: sticky; top: var(--lugar-arriba); height: calc(100vh - var(--lugar-arriba)); height: calc(100svh - var(--lugar-arriba));
+  min-height: 420px; overflow: hidden; background: #15191d; color: #f6f2ea; isolation: isolate;
+}
+.lugar__escenario::before, .lugar__escenario::after { content: ''; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.lugar__escenario::before { top: 0; height: 44%; background: linear-gradient(180deg, rgba(14, 17, 20, .66), rgba(14, 17, 20, .2) 55%, rgba(14, 17, 20, 0)); }
+.lugar__escenario::after { bottom: 0; height: 32%; background: linear-gradient(0deg, rgba(14, 17, 20, .78), rgba(14, 17, 20, .28) 60%, rgba(14, 17, 20, 0)); }
+.lugar__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.lugar__lienzo[hidden] { display: none; }
+
+/* mientras carga */
+.lugar__espera {
+  position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; padding: 12vh 4vw;
+  background: #15191d; transition: opacity .7s ease, visibility 0s linear .7s;
+}
+.lugar__aviso { font-size: .95rem; color: #d6d0c4; min-height: 1.4em; }
+.lugar--listo .lugar__espera { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* el contador de km y el hito */
+.lugar__hud { position: absolute; z-index: 4; left: clamp(16px, 3.4vw, 48px); top: clamp(18px, 5vh, 52px); max-width: min(34rem, 78%); text-shadow: 0 1px 14px rgba(0, 0, 0, .55); pointer-events: none; }
+.lugar__km { display: flex; align-items: baseline; gap: .12em .4em; flex-wrap: wrap; font-family: var(--l-cif); line-height: .86; }
+.lugar__km-pre { font-size: clamp(.8rem, 1.2vw, 1rem); letter-spacing: .22em; text-transform: uppercase; opacity: .86; }
+.lugar__km-n { font-size: clamp(3.4rem, 10vw, 7.6rem); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.035em; }
+.lugar__km-de { font-size: clamp(.9rem, 1.5vw, 1.15rem); opacity: .82; font-variant-numeric: tabular-nums; }
+.lugar-mod .lugar__hito { margin-top: .55rem; display: grid; gap: .15rem; }
+.lugar__hito b { font: 500 clamp(1.3rem, 2.5vw, 2rem)/1.1 var(--l-tit); letter-spacing: -.01em; }
+.lugar__hito span { font-size: clamp(.85rem, 1.2vw, 1rem); opacity: .92; max-width: 42ch; }
+.lugar-mod .lugar__sig { margin-top: .5rem; font-size: .85rem; opacity: .84; }
+.lugar__sig::before { content: ''; display: inline-block; width: 1.4em; height: 1px; margin-right: .5em; vertical-align: middle; background: currentColor; opacity: .7; }
+
+.lugar__escenario > .lugar__cielo { position: absolute; z-index: 4; right: clamp(16px, 3.4vw, 48px); top: clamp(18px, 5vh, 52px); max-width: 24ch; text-align: right; font-size: .82rem; line-height: 1.35; opacity: .92; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+.lugar__botones { position: absolute; z-index: 5; right: clamp(16px, 3.4vw, 48px); bottom: 112px; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.lugar__creditos { position: absolute; z-index: 4; left: clamp(16px, 3.4vw, 48px); right: clamp(16px, 3.4vw, 48px); bottom: 10px; font-size: .7rem; line-height: 1.3; opacity: .78; }
+.lugar__fps { position: absolute; z-index: 7; left: 8px; top: 8px; padding: .3em .6em; background: rgba(0, 0, 0, .7); color: #9f9; font: 12px/1.3 ui-monospace, Consolas, monospace; border-radius: 4px; }
+
+/* la tira: la Senda en una línea, lo andado en oro, y los hitos como botones */
+.lugar__tira { position: absolute; z-index: 4; left: clamp(16px, 3.4vw, 48px); right: clamp(16px, 3.4vw, 48px); bottom: 48px; height: 30px; }
+.lugar__tira-via, .lugar__tira-hecho { position: absolute; left: 0; right: 0; top: 14px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .28); }
+.lugar__tira-hecho { background: var(--l-oro); transform-origin: 0 50%; transform: scaleX(0); }
+.lugar__tira-cursor { position: absolute; top: 7px; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .22), 0 1px 6px rgba(0, 0, 0, .4); }
+.lugar__tira-hitos li { position: absolute; top: 0; width: 0; }
+.lugar__tira-hitos button { position: absolute; left: -14px; top: 0; width: 28px; height: 30px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.lugar__tira-hitos button::before { content: ''; position: absolute; left: 50%; top: 11px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #15191d; border: 2px solid rgba(255, 255, 255, .7); transition: transform .2s ease, background-color .2s ease; }
+.lugar__tira-hitos .es-pasado button::before { background: var(--l-oro); border-color: var(--l-oro); }
+.lugar__tira-hitos .es-actual button::before, .lugar__tira-hitos button:hover::before, .lugar__tira-hitos button:focus-visible::before { transform: scale(1.4); border-color: #fff; }
+.lugar__tira-hitos .es-casa button::before { border-radius: 2px; width: 11px; height: 11px; margin-left: -5.5px; top: 10px; }
+.lugar__tira-n { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); padding: .3em .6em; border-radius: 4px; background: rgba(20, 24, 28, .88); font: 500 .74rem/1.1 var(--l-txt); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.lugar__tira-hitos button:hover .lugar__tira-n, .lugar__tira-hitos button:focus-visible .lugar__tira-n { opacity: 1; }
+.lugar__tira-hitos li:first-child .lugar__tira-n { left: 0; transform: none; }
+.lugar__tira-hitos li:last-child .lugar__tira-n { left: auto; right: 0; transform: none; }
+
+/* rótulos de los hitos sobre el relieve */
+.lugar__rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.lugar__rotulo { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .4s ease; will-change: transform; }
+.lugar__rotulo.es-visible { opacity: 1; }
+.lugar__rotulo > span { position: absolute; left: 0; bottom: 22px; transform: translateX(-50%); display: grid; justify-items: center; gap: .12em; padding: .34em .7em .38em; border-radius: 5px; background: rgba(20, 24, 28, .8); color: #f6f2ea; white-space: nowrap; }
+.lugar__rotulo > span::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 22px; background: rgba(255, 255, 255, .8); }
+.lugar__rotulo b { font: 500 .92rem/1.1 var(--l-tit); }
+.lugar__rotulo small { font: 400 .7rem/1.1 var(--l-txt); opacity: .85; font-variant-numeric: tabular-nums; }
+.lugar__rotulo--casa > span { background: var(--l-oro); color: var(--l-pizarra); }
+.lugar__rotulo--casa b { font-size: 1.05rem; font-weight: 600; }
+.lugar__rotulo--enfrente > span { background: rgba(20, 24, 28, .6); }
+
+/* ============ plan B: el mapa de la Senda ============ */
+/* El módulo va a sangre (así lo monta Web); el plan B y las fuentes se alinean con el titular de la sección. */
+.lugar__planob, .lugar__fuente { width: 100%; max-width: var(--ancho, 1360px); margin-inline: auto; padding-inline: var(--gutter, clamp(16px, 3.2vw, 40px)); }
+.lugar-mod { padding-bottom: clamp(2rem, 5vw, 4rem); }
+.lugar__planob { display: grid; gap: clamp(1.4rem, 3vw, 2.4rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.lugar__cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem clamp(1rem, 3vw, 2.5rem); }
+.lugar__cifras p { display: grid; gap: .3rem; align-content: start; padding-top: .8rem; border-top: 1px solid var(--l-linea); }
+.lugar__cifras b { font: 600 clamp(1.8rem, 4.4vw, 3.2rem)/1 var(--l-cif); letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.lugar__cifras span { font-size: .9rem; line-height: 1.3; color: var(--l-suave); }
+
+.lugar__cuerpo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.lugar__mapa { display: grid; gap: .6rem; }
+.lugar__mapa-marco { position: relative; border-radius: 6px; overflow: hidden; background: var(--l-sup); aspect-ratio: var(--lugar-mapa-ar, 900 / 1050); }
+.lugar__mapa-marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lugar__mapa-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lugar__mapa-via { fill: none; stroke: rgba(255, 255, 255, .78); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.lugar__mapa-hecho { fill: none; stroke: var(--l-oro); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.lugar__mapa-hito circle { fill: var(--l-pizarra); stroke: #fff; stroke-width: 2; transition: fill .2s ease; }
+.lugar__mapa-hito text { fill: #fff; font: 700 12px var(--l-cif); }
+.lugar__mapa-hito.es-actual circle { fill: var(--l-oro); }
+.lugar__mapa-hito.es-actual text { fill: var(--l-pizarra); }
+.lugar__mapa-hito.es-enfrente circle { stroke-dasharray: 3 2; }
+.lugar__mapa-casa circle { fill: var(--l-oro); stroke: #fff; stroke-width: 2; }
+.lugar__mapa-casa path { fill: none; stroke: var(--l-pizarra); stroke-width: 2; stroke-linejoin: round; }
+.lugar__mapa-casa text { fill: #fff; font: 600 17px var(--l-txt); paint-order: stroke; stroke: rgba(20, 24, 28, .85); stroke-width: 4px; stroke-linejoin: round; }
+.lugar__mapa-cursor { fill: #fff; stroke: var(--l-oro); stroke-width: 4; }
+.lugar__mapa-escala path { fill: none; stroke: #fff; stroke-width: 2; }
+.lugar__mapa-escala text, .lugar__mapa-norte text { fill: #fff; font: 600 13px var(--l-txt); paint-order: stroke; stroke: rgba(20, 24, 28, .8); stroke-width: 3px; }
+.lugar__mapa-norte path { fill: #fff; }
+.lugar__mapa figcaption, .lugar__perfil figcaption { font-size: .82rem; line-height: 1.45; color: var(--l-suave); max-width: 70ch; }
+
+.lugar__lado { display: grid; gap: clamp(1.2rem, 2.4vw, 1.8rem); }
+.lugar__recorre { display: grid; gap: .6rem; }
+.lugar__regla { display: grid; gap: .5rem; }
+.lugar__regla-tit { font: 500 .78rem/1 var(--l-txt); letter-spacing: .16em; text-transform: uppercase; color: var(--l-suave); }
+.lugar__regla input { width: 100%; height: 44px; margin: 0; accent-color: var(--l-oro); cursor: pointer; }
+.lugar__lectura { font: 500 clamp(1.05rem, 2vw, 1.3rem)/1.3 var(--l-tit); min-height: 2.6em; font-variant-numeric: tabular-nums; }
+.lugar__lista li { border-top: 1px solid var(--l-linea); }
+.lugar__lista button { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .1rem .8rem; width: 100%; min-height: 44px; padding: .55rem .1rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lugar__lista-n { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid var(--l-linea); font: 700 .78rem/1 var(--l-cif); color: var(--l-texto); transition: background-color .2s ease, color .2s ease; }
+.lugar__lista-txt { display: grid; gap: .1rem; }
+.lugar__lista b { font: 500 1rem/1.25 var(--l-txt); transition: color .18s ease; }
+.lugar__lista small { font-size: .8rem; line-height: 1.35; color: var(--l-suave); font-variant-numeric: tabular-nums; }
+.lugar__lista button:hover b { color: var(--l-oro-texto); }
+.lugar__lista .es-casa .lugar__lista-n { background: var(--l-oro); border-color: var(--l-oro); color: var(--l-pizarra); }
+.lugar__lista .es-actual { border-top-color: var(--l-oro); }
+.lugar__lista .es-actual .lugar__lista-n { background: var(--l-oro); border-color: var(--l-oro); color: var(--l-pizarra); }
+.lugar__perfil { display: grid; gap: .4rem; }
+.lugar__perfil svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lugar__eje { stroke: var(--l-linea); stroke-width: 1; }
+.lugar__eje-t { fill: var(--l-suave); font: 400 10.5px var(--l-txt); font-variant-numeric: tabular-nums; }
+.lugar__perfil-area { fill: var(--l-oro); opacity: .18; }
+.lugar__perfil-linea { fill: none; stroke: var(--l-oro); stroke-width: 2; stroke-linejoin: round; }
+.lugar__perfil-cur { stroke: var(--l-texto); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.lugar__lado > .lugar__cielo { font-size: .9rem; line-height: 1.5; color: var(--l-suave); }
+.lugar__acciones:has(> [hidden]:only-child) { display: none; }
+.lugar-mod .lugar__fuente { margin-top: clamp(1.2rem, 3vw, 2rem); font-size: .76rem; line-height: 1.5; color: var(--l-suave); }
+.lugar--sin-datos .lugar__planob { display: none; }
+
+/* ============ estrecho ============ */
+@media (max-width: 820px) {
+  .lugar-mod { --lugar-pista: 480vh; }
+  .lugar__cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lugar__cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .lugar__escenario > .lugar__cielo { top: auto; bottom: 132px; left: 16px; right: 16px; max-width: none; text-align: left; font-size: .76rem; }
+  .lugar__botones { bottom: 92px; left: 16px; right: 16px; justify-content: flex-start; }
+  .lugar__btn--suave { min-height: 36px; font-size: .8rem; }
+  .lugar__tira { bottom: 40px; }
+  .lugar__tira-hitos li:not(.es-casa) { display: none; }
+  .lugar__creditos { font-size: .62rem; bottom: 6px; }
+  .lugar__sig { display: none; }
+  .lugar__rotulo b { font-size: .82rem; }
+  .lugar__mapa-casa text { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lugar-mod *, .lugar-mod *::before, .lugar-mod *::after { transition: none !important; }
+}

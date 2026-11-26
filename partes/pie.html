@@ -1,0 +1,53 @@
+<!-- ============ pie: el objeto se completa. La portada escondió a los seres en el valle; el pie los reúne bajo el tejado
+     del logo, con las dos espigas: los seis apartamentos bajo el mismo techo. ============ -->
+<footer class="pie noche" id="pie">
+  <div class="env">
+    <div class="pie__tejado" id="pie-tejado">
+<!--tejado-->
+      <p class="pie__frase">Los cuatro de Villanueva y las dos espigas de Proaza, bajo el mismo tejado.</p>
+    </div>
+    <div class="pie__cols">
+      <div>
+        <h2 class="pie__h">Dónde</h2>
+        <p><!--pie-donde--></p>
+        <p><a href="#contacto">Cómo llegar</a></p>
+      </div>
+      <div>
+        <h2 class="pie__h">Reservas</h2>
+        <p><!--pie-contacto--></p>
+      </div>
+      <div>
+        <h2 class="pie__h">Los apartamentos</h2>
+        <p><a href="#villanueva">Villanueva: Nuberu, Trasgu, Cuélebre y Xana</a><br><a href="#proaza">Proaza: Mesoria y Pisón</a><br><a href="#reservar">Ver fechas</a></p>
+      </div>
+      <div>
+        <h2 class="pie__h">Síguelos</h2>
+        <p><!--pie-redes--></p>
+      </div>
+    </div>
+<!--creditos-->
+    <div class="pie__legal">
+      <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="accesibilidad.html">Accesibilidad</a><button type="button" id="abrir-cookies">Preferencias de cookies</button></nav>
+      <p><!--pie-titular--></p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Sin cookies de análisis ni de publicidad: solo se guarda que has visto este aviso. El mapa y el vídeo son de Google y solo se cargan si los pides. <a href="cookies.html">Más información</a></p>
+  <div class="cookies__acc">
+    <button class="btn btn--principal" type="button" id="ck-si">Entendido</button>
+    <button class="btn btn--linea" type="button" id="ck-no">Solo lo necesario</button>
+  </div>
+</div>
+
+<!-- el foco del teclado: el tejado del logo sobre lo enfocado (lo coloca main.js) -->
+<svg class="foco-tejado" id="foco-tejado" aria-hidden="true" focusable="false"><path class="foco-tejado__marco"/><path class="foco-tejado__techo"/></svg>
+
+<!-- MANDO DE MAQUETA (no viaja al cliente): solo con ?revision -->
+<div class="mando noche" id="mando" role="group" aria-label="Dos versiones de la misma web" hidden>
+  <span class="mando__eti">Versión</span>
+  <button type="button" data-densidad="candil" aria-pressed="true">Candil</button>
+  <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+</div>
+<!-- fin del MANDO DE MAQUETA -->
