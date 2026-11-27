@@ -187,6 +187,39 @@ html:not(.js) .seres-tabs { display: none; }
 .galeria__fotos li { flex: none; scroll-snap-align: start; }
 .galeria__fotos img { width: 260px; height: auto; border-radius: calc(var(--radio) - 4px); }
 .galeria__nota { margin-top: .3rem; font-size: .8rem; color: var(--texto-suave); }
+.galeria__ampliar { display: block; position: relative; border-radius: calc(var(--radio) - 4px); cursor: zoom-in; }
+.galeria__ampliar img { display: block; }
+.galeria__lupa { position: absolute; right: .4rem; bottom: .4rem; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: rgba(31, 36, 43, .82); color: #F2EDE1; pointer-events: none; transition: background-color .2s ease; }
+@media (hover: hover) and (pointer: fine) { .galeria__ampliar:hover .galeria__lupa { background: #C28D2C; color: #1F242B; } }
+
+/* el visor de fotos: siempre de noche, a pantalla completa; la foto se sirve a su tamaño real y solo se estira ~1,7× */
+.visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(24, 28, 34, .96); color: #F2EDE1; overscroll-behavior: contain; }
+.visor[open] { display: block; animation: visor-entra .22s ease-out; }
+.visor::backdrop { background: rgba(24, 28, 34, .96); }
+@keyframes visor-entra { from { opacity: 0; } to { opacity: 1; } }
+html.visor-abierto { overflow: hidden; }
+.visor__in { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 72px 96px 28px; box-sizing: border-box; }
+.visor__fig { margin: 0; display: grid; gap: .8rem; justify-items: center; min-width: 0; }
+.visor__foto picture { display: block; }
+.visor__foto img { display: block; height: auto; width: min(calc(100vw - 192px), 880px, calc((100dvh - 190px) * var(--r, 1.94))); max-width: none; border-radius: var(--radio); background: #2E343E; }
+.visor__pie { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; max-width: 60ch; text-align: center; font-size: .95rem; line-height: 1.4; color: #F2EDE1; }
+.visor__cuenta { color: #BFC2C6; font-variant-numeric: tabular-nums; }
+.visor__btn { position: absolute; z-index: 1; width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 1.5px solid rgba(194, 141, 44, .7); border-radius: var(--radio); background: rgba(46, 52, 62, .92); color: #F2EDE1; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.visor__btn[hidden] { display: none; }
+.visor__cerrar { top: 14px; right: 14px; }
+.visor__ant, .visor__sig { top: 50%; margin-top: -26px; }
+.visor__ant { left: 20px; }
+.visor__sig { right: 20px; }
+.visor__ant .ico { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .visor__btn:hover { background: #C28D2C; color: #1F242B; border-color: #C28D2C; } }
+html.foco-propio .visor :focus-visible { outline: 2px solid #DDAA4A; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .visor__in { padding: 68px 12px 96px; }
+  .visor__foto img { width: min(calc(100vw - 24px), calc((100dvh - 260px) * var(--r, 1.94))); }
+  .visor__ant, .visor__sig { top: auto; bottom: 20px; margin-top: 0; }
+  .visor__ant { left: calc(50% - 64px); }
+  .visor__sig { right: calc(50% - 64px); }
+}
 @media (max-width: 899px) {
   .ficha { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "foto" "cifras" "dest" "gal" "mas" "acc"; }
   .ficha__destacados { grid-template-columns: minmax(0, 1fr); }

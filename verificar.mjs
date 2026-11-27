@@ -253,6 +253,20 @@ if (toca(4)) {
     return { cur: b.getAttribute('aria-current'), dx: Math.abs(li.getBoundingClientRect().left - tira.getBoundingClientRect().left), n: tira.children.length, imgs: [...tira.querySelectorAll('img')].every((i) => i.naturalWidth === 0 || i.naturalWidth >= i.getBoundingClientRect().width) };
   });
   comprobar(g.cur === 'true' && g.dx < 4 && g.n === 6 && g.imgs, 'galería de la Xana: «Cocina» en el índice lleva a su foto y la marca; seis fotos, ninguna ampliada', g);
+  // el visor: una foto de la galería se abre más grande, con flechas y teclado, y al cerrar el foco vuelve a la foto
+  await page.click('#tab-xana');
+  await page.locator('#ap-xana .galeria__ampliar').nth(2).click();
+  await page.waitForSelector('dialog.visor[open]', { timeout: 4000 });
+  const vi = await page.evaluate(() => { const i = document.querySelector('.visor__foto img'), r = i.getBoundingClientRect(), t = document.querySelectorAll('#ap-xana .galeria__ampliar img')[2].getBoundingClientRect(); return { w: Math.round(r.width), tira: Math.round(t.width), nat: i.naturalWidth, cuenta: document.querySelector('.visor__cuenta').textContent, texto: document.querySelector('.visor__texto').textContent, dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight }; });
+  comprobar(vi.w > vi.tira * 1.4 && vi.dentro && /^3 de \d+$/.test(vi.cuenta) && vi.texto.length > 3 && vi.w <= (vi.nat || 513) * 1.75, 'visor: la foto se abre mucho más grande que en la tira, entera en pantalla y sin pasar de ~1,7× su tamaño real', vi);
+  await page.keyboard.press('ArrowRight');
+  const v2 = await page.evaluate(() => document.querySelector('.visor__cuenta').textContent);
+  await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft');
+  const v3 = await page.evaluate(() => document.querySelector('.visor__cuenta').textContent);
+  comprobar(v2.startsWith('4 de') && v3.startsWith('2 de'), 'visor: las flechas del teclado pasan a la siguiente y a la anterior', { v2, v3 });
+  await page.keyboard.press('Escape');
+  const vc = await page.evaluate(() => ({ abierto: !!document.querySelector('dialog.visor[open]'), foco: document.activeElement.className, bloqueo: getComputedStyle(document.documentElement).overflow }));
+  comprobar(!vc.abierto && vc.foco === 'galeria__ampliar' && vc.bloqueo !== 'hidden', 'visor: Esc lo cierra, el foco vuelve a una foto de la galería y la página vuelve a desplazarse', vc);
   // «Ver fechas» del Cuélebre lleva al calendario con el Cuélebre elegido
   await page.click('#tab-cuelebre');
   await page.click('#ap-cuelebre [data-reservar="cuelebre"]');

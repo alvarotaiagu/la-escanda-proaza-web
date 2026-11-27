@@ -175,6 +175,77 @@
   });
   medirGalerias();
 
+  /* ============ 6 bis. el visor: una foto de la galería, más grande (<dialog> nativo, se crea al primer toque) ============
+     Cada foto es un enlace a su JPG (sin JS lo abre solo). Con JS se abre el visor con las fotos del mismo apartamento:
+     flechas o teclas ← →, deslizar con el dedo, Esc o un toque fuera para cerrar; al cerrar, el foco vuelve a la foto
+     y la tira se coloca en ella. La foto se sirve a su tamaño real (513 px) y solo se estira hasta ~1,7×. */
+  let visor = null;
+  function crearVisor() {
+    const d = document.createElement('dialog');
+    d.className = 'visor';
+    d.setAttribute('aria-label', 'Fotos del apartamento');
+    const i = (n) => `<svg class="ico" width="26" height="26" aria-hidden="true" focusable="false"><use href="#i-${n}" width="26" height="26"/></svg>`;
+    d.innerHTML = `<div class="visor__in"><figure class="visor__fig"><div class="visor__foto"></div><figcaption class="visor__pie"><span class="visor__texto"></span><span class="visor__cuenta"></span></figcaption></figure>`
+      + `<button type="button" class="visor__btn visor__cerrar" aria-label="Cerrar las fotos">${i('cerrar')}</button>`
+      + `<button type="button" class="visor__btn visor__ant" aria-label="Foto anterior">${i('flecha')}</button>`
+      + `<button type="button" class="visor__btn visor__sig" aria-label="Foto siguiente">${i('flecha')}</button></div>`;
+    document.body.appendChild(d);
+    const foto = $('.visor__foto', d), texto = $('.visor__texto', d), cuenta = $('.visor__cuenta', d), ant = $('.visor__ant', d), sig = $('.visor__sig', d);
+    const v = { d, lista: [], n: 0, origen: null, tira: null };
+    v.mostrar = (n) => {
+      const L = v.lista.length;
+      v.n = (n + L) % L;
+      const a = v.lista[v.n], pic = $('picture', a).cloneNode(true), im = $('img', pic);
+      im.removeAttribute('loading'); im.removeAttribute('sizes'); im.sizes = '(min-width: 900px) 880px, 94vw';
+      $('source', pic) && ($('source', pic).sizes = im.sizes);
+      d.style.setProperty('--r', (im.getAttribute('width') / im.getAttribute('height')).toFixed(3));
+      foto.replaceChildren(pic);
+      texto.textContent = $('img', a).alt;
+      cuenta.textContent = (v.n + 1) + ' de ' + L;
+      ant.hidden = sig.hidden = L < 2;
+    };
+    v.cerrar = () => { if (d.open) d.close(); };
+    ant.addEventListener('click', () => v.mostrar(v.n - 1));
+    sig.addEventListener('click', () => v.mostrar(v.n + 1));
+    $('.visor__cerrar', d).addEventListener('click', v.cerrar);
+    // un toque fuera de la foto y de los mandos cierra
+    d.addEventListener('click', (e) => { if (e.target === d || e.target === $('.visor__in', d)) v.cerrar(); });
+    d.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); v.mostrar(v.n - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); v.mostrar(v.n + 1); }
+    });
+    // deslizar con el dedo: un gesto claramente horizontal pasa de foto
+    let x0 = null, y0 = 0;
+    foto.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; });
+    foto.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) v.mostrar(v.n + (dx < 0 ? 1 : -1));
+    });
+    foto.addEventListener('pointercancel', () => { x0 = null; });
+    d.addEventListener('close', () => {
+      raiz.classList.remove('visor-abierto');
+      document.body.style.paddingRight = '';
+      const a = v.lista[v.n], li = a && a.closest('li');
+      if (v.tira && li) v.tira.scrollTo({ left: li.offsetLeft - v.tira.offsetLeft, behavior: 'auto' });
+      if (a) a.focus({ preventScroll: true });
+    });
+    return v;
+  }
+  $$('.galeria__ampliar').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || typeof HTMLDialogElement === 'undefined') return;   // abrir en pestaña nueva sigue valiendo
+    e.preventDefault();
+    if (!visor) visor = crearVisor();
+    visor.tira = a.closest('.galeria__fotos');
+    visor.lista = $$('.galeria__ampliar', visor.tira);
+    visor.mostrar(visor.lista.indexOf(a));
+    // sin la barra de scroll de la página no debe saltar nada
+    const hueco = innerWidth - raiz.clientWidth;
+    raiz.classList.add('visor-abierto');
+    if (hueco > 0) document.body.style.paddingRight = hueco + 'px';
+    visor.d.showModal();
+  }));
+
   /* ============ 7. enlaces internos y «Ver fechas» de cada apartamento ============ */
   E.reservar = function (apto) {
     if (apto && E.reserva && E.reserva.apto) E.reserva.apto(apto);
@@ -287,7 +358,7 @@
     tFoco = setTimeout(() => {
       const el = document.activeElement;
       let visible = false;
-      try { visible = !!el && el !== document.body && el.matches(':focus-visible') && !el.closest('svg.escena__seres'); } catch (er) { /* navegador viejo */ }
+      try { visible = !!el && el !== document.body && el.matches(':focus-visible') && !el.closest('svg.escena__seres') && !el.closest('.visor'); } catch (er) { /* navegador viejo */ }
       enfocado = visible ? el : null;
       ponerMarco();
     }, 0);

@@ -142,9 +142,9 @@ function galeria(a) {
   return `            <div class="galeria" data-galeria="${a.id}">
               <p class="galeria__indice" role="group" aria-label="Estancias del ${esc(a.nombre)}">${estancias.map((e, i) => `<button type="button" data-estancia="${esc(e)}"${i === 0 ? ' aria-current="true"' : ''}>${esc(e)}</button>`).join('')}</p>
               <ul class="galeria__fotos" role="group" aria-label="Fotos del ${esc(a.nombre)} por estancias">
-${G.map((g) => `                <li data-estancia="${esc(g.estancia)}">${picture(`data-foto="${g.foto}" alt="${esc(g.alt)}" sizes="260px"`)}</li>`).join('\n')}
+${G.map((g) => { const f = FOTOS.get(g.foto), mx = Math.max(...f.anchos); return `                <li data-estancia="${esc(g.estancia)}"><a class="galeria__ampliar" href="img/fotos/${g.foto}-${mx}.jpg" aria-label="Ver más grande: ${esc(g.alt)}">${picture(`data-foto="${g.foto}" alt="${esc(g.alt)}" sizes="260px"`)}<span class="galeria__lupa" aria-hidden="true">${ico('ampliar', 18)}</span></a></li>`; }).join('\n')}
               </ul>
-              <p class="galeria__nota">Fotos de su web, en el tamaño en que las publican.</p>
+              <p class="galeria__nota">Pulsa una foto para verla más grande. Son las fotos de su web, en el tamaño en que las publican.</p>
             </div>`;
 }
 function ficha(a, i) {

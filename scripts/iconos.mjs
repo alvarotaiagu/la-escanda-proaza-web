@@ -16,7 +16,7 @@ const ICONOS = {
   flecha: ['arrow-right'], fuera: ['arrow-up-right'], calendario: ['calendar-blank'], coche: ['car-simple'], pie: ['person-simple-walk'],
   bici: ['bicycle'], info: ['info'], cerrar: ['x'], ok: ['check'], aviso: ['warning-circle'], cocina: ['cooking-pot'],
   video: ['play-circle'], casa: ['house-line', 'house'], tren: ['train-simple'], mas: ['plus'], menos: ['minus'], llama: ['flame'],
-  puerta: ['door-open'], facebook: ['facebook-logo'], youtube: ['youtube-logo'], ruta: ['path'], reloj: ['clock'],
+  puerta: ['door-open'], facebook: ['facebook-logo'], youtube: ['youtube-logo'], ruta: ['path'], reloj: ['clock'], ampliar: ['arrows-out-simple'],
 };
 const UA = 'maqueta-web-local/1.0 (prueba de maqueta sin publicar)';
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
